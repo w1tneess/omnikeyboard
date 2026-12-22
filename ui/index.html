@@ -13,14 +13,14 @@
     <aside class="sidebar" id="sidebar" aria-label="Navigation">
       <div class="brand-row">
         <div class="brand-mark-logo" aria-hidden="true">
-          <img src="./logo.png" alt="OmniKeyboard" width="34" height="34" />
+          <img src="./logo.png" alt="OmniKeyboard" width="32" height="32" />
         </div>
         <div class="brand-text">
           <span class="brand-title">OmniKeyboard</span>
-          <span class="brand-sub" id="app-version-label">v0.1.0 · 17+ brands</span>
+          <span class="brand-sub" id="app-version-label">v0.2.0</span>
         </div>
         <button class="icon-btn sidebar-toggle" id="sidebar-toggle" title="Collapse sidebar (Ctrl+B)" aria-label="Collapse sidebar">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="3" width="18" height="18" rx="3" />
             <line x1="9" y1="3" x2="9" y2="21" />
           </svg>
@@ -30,66 +30,77 @@
       <div class="device-switcher-box" aria-label="Connected keyboards">
         <div class="ds-head">
           <span>Active keyboard</span>
-          <span class="badge mono" id="device-count-badge">1</span>
+          <span class="meta-quiet" id="device-count-badge">1</span>
         </div>
         <div class="select-wrap is-full">
           <select id="device-switcher" class="om-select is-full" aria-label="Select connected keyboard">
-            <option value="native:firefly-a1cd">Cosmic Byte Firefly (Verified)</option>
+            <option value="native:firefly-a1cd">Cosmic Byte Firefly</option>
           </select>
-          <svg class="select-caret" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          <svg class="select-caret" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
         <div class="ds-meta mono" id="device-switcher-meta">04D9:A1CD · Wired TKL</div>
       </div>
 
-      <button class="cmd-trigger" id="btn-open-cmd" title="Quick commands (Ctrl+K)">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
-        <span>Quick command…</span>
-        <kbd>Ctrl K</kbd>
+      <button class="cmd-trigger" id="btn-open-cmd" title="Command palette (Ctrl+K)">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+        <span>Commands</span>
+        <kbd class="keycap">Ctrl K</kbd>
       </button>
 
       <nav class="nav" id="nav">
         <button class="nav-item hidden" data-page="universal">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>
           <span>Device studio</span>
         </button>
         <button class="nav-item is-active" data-page="overview">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
           <span>Overview</span>
+          <span class="nav-shortcut">1</span>
         </button>
         <button class="nav-item" data-page="effects">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
-          <span>Effects & RGB</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span>Effects</span>
+          <span class="nav-shortcut">2</span>
         </button>
         <button class="nav-item" data-page="perkey">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/></svg>
-          <span>Per-key studio</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/></svg>
+          <span>Per-key</span>
+          <span class="nav-shortcut">3</span>
         </button>
         <button class="nav-item" data-page="presets">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-          <span>Presets & rules</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span>Presets</span>
+          <span class="nav-shortcut">4</span>
         </button>
         <button class="nav-item" data-page="tester">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 20 9 4 6 12 2 12"/></svg>
-          <span>Key tester & NKRO</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 20 9 4 6 12 2 12"/></svg>
+          <span>Key tester</span>
+          <span class="nav-shortcut">5</span>
         </button>
         <button class="nav-item" data-page="system">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2" fill="var(--ink-0)"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2.2" fill="var(--ink-0)"/></svg>
-          <span>Windows & HID</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2" fill="var(--ink-0)"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2.2" fill="var(--ink-0)"/></svg>
+          <span>Windows &amp; HID</span>
+          <span class="nav-shortcut">6</span>
         </button>
       </nav>
 
       <div class="sidebar-footer">
-        <div class="theme-dots" id="theme-dots" aria-label="Accent theme"></div>
+        <div class="theme-row">
+          <div class="theme-dots" id="theme-dots" aria-label="Accent theme"></div>
+          <button class="icon-btn" id="btn-open-help" title="Shortcuts &amp; about (?)" aria-label="Help and shortcuts">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </button>
+        </div>
         <div class="device-chip">
           <div class="device-chip-top">
             <span class="status-dot" id="sb-dot"></span>
-            <span class="device-chip-link" id="sb-link">Scanning…</span>
-            <span class="mono muted-sm" id="sb-fw">FW –</span>
+            <span class="device-chip-link" id="sb-link">Scanning</span>
+            <span class="meta-quiet" id="sb-fw">FW –</span>
           </div>
-          <div class="device-chip-meta mono" id="sb-meta">04D9:A1CD · Flash guard 0/60</div>
+          <div class="device-chip-meta mono" id="sb-meta">04D9:A1CD · Guard 0/60</div>
         </div>
         <button class="om-btn is-sm is-full" id="btn-rescan">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><polyline points="21 3 21 8 16 8"/></svg>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><polyline points="21 3 21 8 16 8"/></svg>
           <span>Rescan devices</span>
         </button>
       </div>
@@ -101,13 +112,12 @@
           <div class="crumb"><span id="crumb-brand">Cosmic Byte Firefly</span> <span class="sep">/</span> <span id="crumb-page">Overview</span></div>
           <div class="title-row">
             <h1 id="device-title">Cosmic Byte Firefly</h1>
-            <span class="badge is-accent mono" id="badge-fw">04D9:A1CD · TKL</span>
-            <span class="badge hidden" id="badge-preview">Preview</span>
+            <span class="meta-quiet" id="badge-fw">04D9:A1CD</span>
           </div>
         </div>
         <div class="topbar-actions">
-          <button class="om-btn is-sm" id="btn-save-exit" title="Save & exit (Ctrl+Q)">Save &amp; exit</button>
-          <button class="om-btn is-primary" id="btn-apply-global" title="Apply current lighting (Ctrl+S)">Apply to keyboard</button>
+          <button class="om-btn is-sm" id="btn-save-exit" title="Save &amp; exit (Ctrl+Q)">Save &amp; exit</button>
+          <button class="om-btn is-primary" id="btn-apply-global" title="Apply to keyboard (Ctrl+S)">Apply to keyboard</button>
         </div>
       </header>
 
@@ -123,63 +133,88 @@
             <div class="panel kpi">
               <span class="kpi-label">Brightness</span>
               <strong class="kpi-val mono" id="kpi-bright">–</strong>
-              <span class="kpi-meta">6-bit onboard scale (0–63)</span>
+              <span class="kpi-meta">Onboard 6-bit scale</span>
             </div>
             <div class="panel kpi">
               <span class="kpi-label">Firmware</span>
               <strong class="kpi-val mono" id="kpi-fw">–</strong>
-              <span class="kpi-meta mono">Holtek HT · 04D9:A1CD</span>
+              <span class="kpi-meta mono">Holtek HT · Wired</span>
             </div>
             <div class="panel kpi">
               <span class="kpi-label">Flash guard</span>
               <strong class="kpi-val mono" id="kpi-guard">0 / 60</strong>
-              <span class="kpi-meta" id="kpi-guard-meta">Writes/hr · ≥ 2.0 s gap</span>
-              <div class="kpi-meter"><div class="kpi-meter-fill" id="kpi-guard-fill"></div></div>
+              <span class="kpi-meta" id="kpi-guard-meta">Writes per hour</span>
             </div>
           </div>
 
-          <div class="panel is-hero hero-kb-panel" style="margin-top:16px">
+          <div class="panel" style="margin-top:16px">
             <div class="panel-head">
               <div>
                 <h3>Live keyboard preview</h3>
-                <span class="muted">87-key staggered TKL layout · hover effects or click any key in Per-key studio to edit</span>
+                <span class="panel-sub">Staggered 87-key TKL chassis matching hardware LED coordinates</span>
               </div>
-              <span class="badge mono" id="hero-status-badge">Preview idle</span>
+              <span class="meta-quiet" id="hero-status-badge">Preview idle</span>
             </div>
             <div class="kb-stage" id="overview-kb-stage"></div>
+            <div class="hero-foot">
+              <div class="hero-bright-ctrl">
+                <span>Brightness</span>
+                <input type="range" class="om-range" id="ov-bright" min="0" max="63" value="63" aria-label="Quick brightness" />
+                <span class="mono" id="ov-bright-val">63</span>
+              </div>
+              <div class="btn-row">
+                <button class="om-btn is-sm" id="btn-toggle-anim">Pause preview</button>
+                <button class="om-btn is-sm" id="btn-night-dim">Dim 25%</button>
+                <button class="om-btn is-sm" id="btn-quick-off">Lights off</button>
+              </div>
+            </div>
           </div>
 
-          <div class="grid-2" style="margin-top:16px">
+          <div class="grid-asymm" style="margin-top:16px">
             <div class="panel">
-              <div class="panel-head"><h3>Quick presets</h3><button class="om-btn is-sm" data-goto="presets">Manage</button></div>
+              <div class="panel-head">
+                <h3>Quick presets</h3>
+                <button class="om-btn is-sm" data-goto="presets">Manage</button>
+              </div>
               <div class="preset-strip" id="overview-presets"></div>
             </div>
             <div class="panel">
-              <div class="panel-head"><h3>OpenMouse ecosystem</h3><span class="badge is-accent">Offline bundle</span></div>
-              <p class="muted" style="margin:0 0 10px">Embedded <code>@openmouse/keyboard-protocol</code> drivers over native Win32 WebHID. Plug in any supported keyboard and pick it from the sidebar.</p>
+              <div class="panel-head">
+                <h3>OpenMouse drivers</h3>
+                <span class="meta-quiet">17 brands offline</span>
+              </div>
               <div class="chip-wrap" id="om-brand-chips"></div>
             </div>
           </div>
         </section>
 
-        <!-- Effects & RGB -->
+        <!-- Effects -->
         <section class="page hidden" data-page="effects">
-          <div class="panel hero-kb-panel">
+          <div class="panel">
             <div class="panel-head">
-              <h3>Effect preview</h3>
-              <span class="badge" id="effects-preview-badge">No flash write until Apply</span>
+              <div>
+                <h3>Effect preview</h3>
+                <span class="panel-sub">Hover any mode to preview live without writing to flash</span>
+              </div>
+              <span class="meta-quiet" id="effects-preview-badge">Draft preview</span>
             </div>
             <div class="kb-stage" id="effects-kb-stage"></div>
           </div>
 
-          <div class="grid-2" style="margin-top:16px">
+          <div class="grid-asymm" style="margin-top:16px">
             <div class="panel">
-              <div class="panel-head"><h3>Built-in hardware modes</h3><span class="badge mono">12 modes</span></div>
+              <div class="panel-head">
+                <h3>Hardware modes</h3>
+                <span class="meta-quiet">12 onboard</span>
+              </div>
               <div class="mode-grid" id="mode-grid"></div>
             </div>
 
             <div class="panel">
-              <div class="panel-head"><h3>Parameters</h3><span class="badge mono" id="fx-param-summary">Static · 63</span></div>
+              <div class="panel-head">
+                <h3>Parameters</h3>
+                <span class="meta-quiet" id="fx-param-summary">Static · 63</span>
+              </div>
 
               <div class="control-row">
                 <div class="control-label"><span>Brightness</span><span class="mono" id="fx-bright-val">63 / 63</span></div>
@@ -192,7 +227,7 @@
               </div>
 
               <div class="control-row">
-                <div class="control-label"><span>Direction</span><span class="muted-sm" id="fx-dir-note">Normal / reverse</span></div>
+                <div class="control-label"><span>Direction</span><span class="muted-sm" id="fx-dir-note">Normal or reverse</span></div>
                 <div class="segmented" id="fx-dir-seg">
                   <button data-dir="1" class="is-active">Forward</button>
                   <button data-dir="0">Reverse</button>
@@ -204,10 +239,9 @@
                 <div class="palette-row" id="fx-palette"></div>
               </div>
 
-              <div class="btn-row" style="margin-top:14px">
-                <button class="om-btn is-primary" id="btn-fx-apply">Apply effect to keyboard</button>
-                <button class="om-btn" id="btn-fx-off">Lights off</button>
-                <button class="om-btn" id="btn-fx-save-preset">Save as preset</button>
+              <div class="btn-row" style="margin-top:16px">
+                <button class="om-btn is-sm" id="btn-fx-off">Lights off</button>
+                <button class="om-btn is-sm" id="btn-fx-save-preset">Save as preset</button>
               </div>
             </div>
           </div>
@@ -215,23 +249,23 @@
 
         <!-- Per-Key Studio -->
         <section class="page hidden" data-page="perkey">
-          <div class="panel hero-kb-panel">
+          <div class="panel">
             <div class="panel-head">
               <div>
                 <h3>Per-key painter</h3>
-                <span class="muted">Click or drag to paint keys · right-click to erase · uploads to User Define 1 (<code>0x33</code>)</span>
+                <span class="panel-sub">Click or drag to paint, right-click to erase, uploads to User Define 1</span>
               </div>
               <div class="btn-row">
-                <span class="badge mono" id="pk-hover-info">Hover a key</span>
-                <span class="badge mono" id="pk-count">0 keys lit</span>
-                <button class="om-btn is-sm is-primary" id="btn-pk-upload">Upload to keyboard</button>
+                <span class="meta-quiet" id="pk-hover-info">Hover a key</span>
+                <span class="meta-quiet" id="pk-count">0 / 87 lit</span>
               </div>
             </div>
+
             <div class="pk-toolbar">
               <div class="segmented" id="pk-tools">
                 <button data-tool="brush" class="is-active">Brush</button>
                 <button data-tool="eraser">Eraser</button>
-                <button data-tool="row">Row fill</button>
+                <button data-tool="row">Row</button>
                 <button data-tool="pick">Pick</button>
               </div>
               <label class="color-chip-input" title="Brush color">
@@ -239,16 +273,35 @@
                 <span class="mono" id="pk-color-hex">#61A9F6</span>
               </label>
               <div class="swatch-strip" id="pk-swatches"></div>
-              <button class="om-btn is-sm" id="btn-pk-fill-all">Fill all</button>
+              <button class="om-btn is-sm" id="btn-pk-undo" title="Undo (Ctrl+Z)" disabled>Undo</button>
+              <button class="om-btn is-sm" id="btn-pk-redo" title="Redo (Ctrl+Y)" disabled>Redo</button>
+              <button class="om-btn is-sm" id="btn-pk-mirror" title="Mirror left half to right">Mirror</button>
+              <button class="om-btn is-sm" id="btn-pk-fill-all">Fill</button>
               <button class="om-btn is-sm" id="btn-pk-clear">Clear</button>
-              <button class="om-btn is-sm" id="btn-pk-save-preset">Save preset</button>
             </div>
+
             <div class="kb-stage is-interactive" id="perkey-kb-stage"></div>
+
+            <div class="hero-foot">
+              <div class="btn-row">
+                <span class="muted-sm">Zone masks</span>
+                <button class="om-btn is-sm" data-mask="wasd">WASD</button>
+                <button class="om-btn is-sm" data-mask="arrows">Arrows</button>
+                <button class="om-btn is-sm" data-mask="mods">Modifiers</button>
+                <button class="om-btn is-sm" data-mask="frow">F-row</button>
+              </div>
+              <div class="btn-row">
+                <button class="om-btn is-sm" id="btn-pk-export">Export</button>
+                <button class="om-btn is-sm" id="btn-pk-import">Import</button>
+                <input type="file" id="pk-import-file" accept=".json,application/json" class="hidden" />
+                <button class="om-btn is-sm" id="btn-pk-save-preset">Save preset</button>
+              </div>
+            </div>
           </div>
 
           <div class="panel" style="margin-top:16px">
             <div class="panel-head">
-              <h3>36 ready-made designs</h3>
+              <h3>Built-in designs</h3>
               <div class="segmented" id="design-cats">
                 <button data-cat="All" class="is-active">All</button>
                 <button data-cat="Studio">Studio</button>
@@ -266,51 +319,95 @@
         <section class="page hidden" data-page="presets">
           <div class="grid-2">
             <div class="panel">
-              <div class="panel-head"><h3>Saved presets</h3><button class="om-btn is-sm is-primary" id="btn-new-preset">Save current</button></div>
+              <div class="panel-head">
+                <h3>Saved presets</h3>
+                <button class="om-btn is-sm" id="btn-new-preset">Save current</button>
+              </div>
               <div class="list-stack" id="preset-list"></div>
             </div>
 
             <div class="panel">
               <div class="panel-head">
-                <h3>Per-app auto-switch</h3>
-                <label class="switch-inline"><input type="checkbox" id="chk-auto-switch" /><span>Enabled</span></label>
+                <div>
+                  <h3>Per-app auto-switch</h3>
+                  <span class="panel-sub">Checks the foreground executable every 2.5 s via Flash Guard</span>
+                </div>
+                <label class="switch-inline"><input type="checkbox" id="chk-auto-switch" /><span>Active</span></label>
               </div>
-              <p class="muted" style="margin:0 0 12px">Checks the foreground app every 2.5 seconds and switches presets safely through Flash Guard.</p>
               <div class="rule-form">
-                <input type="text" id="rule-exe" class="om-input" placeholder="e.g. cs2.exe or Code.exe" list="running-apps-list" />
+                <input type="text" id="rule-exe" class="om-input" placeholder="cs2.exe" list="running-apps-list" />
                 <datalist id="running-apps-list"></datalist>
                 <div class="select-wrap">
                   <select id="rule-preset" class="om-select"></select>
-                  <svg class="select-caret" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                  <svg class="select-caret" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="6 9 12 15 18 9"/></svg>
                 </div>
-                <button class="om-btn is-sm" id="btn-refresh-apps" title="Refresh running apps">Apps</button>
-                <button class="om-btn is-sm is-primary" id="btn-add-rule">Add</button>
+                <button class="om-btn is-sm" id="btn-refresh-apps">Scan apps</button>
+                <button class="om-btn is-sm" id="btn-add-rule">Add</button>
               </div>
               <div class="list-stack" id="rules-list" style="margin-top:12px"></div>
             </div>
           </div>
         </section>
 
-        <!-- Key Tester & NKRO -->
+        <!-- Key Tester & Diagnostics -->
         <section class="page hidden" data-page="tester">
           <div class="kpi-grid">
-            <div class="panel kpi"><span class="kpi-label">Currently held</span><strong class="kpi-val mono" id="nkro-held">0</strong><span class="kpi-meta">Simultaneous keys</span></div>
-            <div class="panel kpi"><span class="kpi-label">Peak NKRO</span><strong class="kpi-val mono" id="nkro-peak">0</strong><span class="kpi-meta">Best rollover this session</span></div>
-            <div class="panel kpi"><span class="kpi-label">Total presses</span><strong class="kpi-val mono" id="nkro-total">0</strong><span class="kpi-meta">Session keystrokes</span></div>
-            <div class="panel kpi"><span class="kpi-label">Last event</span><strong class="kpi-val mono" id="nkro-last">–</strong><span class="kpi-meta mono" id="nkro-code">Press any key</span></div>
-          </div>
-
-          <div class="panel hero-kb-panel" style="margin-top:16px">
-            <div class="panel-head">
-              <h3>Live rollover tester</h3>
-              <button class="om-btn is-sm" id="btn-nkro-reset">Reset session</button>
+            <div class="panel kpi">
+              <span class="kpi-label">Currently held</span>
+              <strong class="kpi-val mono" id="nkro-held">0</strong>
+              <span class="kpi-meta" id="nkro-last">Press any key</span>
             </div>
-            <div class="kb-stage" id="tester-kb-stage"></div>
+            <div class="panel kpi">
+              <span class="kpi-label">Peak NKRO</span>
+              <strong class="kpi-val mono" id="nkro-peak">0</strong>
+              <span class="kpi-meta">Simultaneous keys</span>
+            </div>
+            <div class="panel kpi">
+              <span class="kpi-label">Keys per sec</span>
+              <strong class="kpi-val mono" id="nkro-cps">0.0</strong>
+              <span class="kpi-meta mono" id="nkro-latency">Latency –</span>
+            </div>
+            <div class="panel kpi">
+              <span class="kpi-label">Chatter alerts</span>
+              <strong class="kpi-val mono" id="nkro-chatter">0</strong>
+              <span class="kpi-meta" id="nkro-chatter-meta">Bounce under 35 ms</span>
+            </div>
           </div>
 
           <div class="panel" style="margin-top:16px">
-            <div class="panel-head"><h3>Active keys</h3><span class="muted">Works with any USB, 2.4 GHz, or Bluetooth keyboard</span></div>
-            <div class="chip-wrap mono" id="nkro-active-list"><span class="muted">No keys held</span></div>
+            <div class="panel-head">
+              <div>
+                <h3>Live rollover &amp; chatter tester</h3>
+                <span class="panel-sub" id="nkro-coverage-text">0 / 87 keys tested</span>
+              </div>
+              <div class="btn-row">
+                <label class="switch-inline"><input type="checkbox" id="chk-key-sound" /><span>Click audio</span></label>
+                <button class="om-btn is-sm" id="btn-nkro-reset">Reset</button>
+              </div>
+            </div>
+            <div class="kb-stage" id="tester-kb-stage"></div>
+            <div class="progress-track"><div class="progress-fill" id="nkro-coverage-fill"></div></div>
+          </div>
+
+          <div class="grid-asymm" style="margin-top:16px">
+            <div class="panel">
+              <div class="panel-head">
+                <h3>Active keys</h3>
+                <span class="meta-quiet" id="nkro-total">0 presses</span>
+              </div>
+              <div class="chip-wrap mono" id="nkro-active-list"><span class="muted">No keys held</span></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <h3>Hardware lock state</h3>
+                <span class="meta-quiet">Real-time OS</span>
+              </div>
+              <div class="lock-row">
+                <span class="lock-pill" id="lock-caps">Caps Lock</span>
+                <span class="lock-pill" id="lock-num">Num Lock</span>
+                <span class="lock-pill" id="lock-scroll">Scroll Lock</span>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -318,7 +415,10 @@
         <section class="page hidden" data-page="system">
           <div class="grid-2">
             <div class="panel">
-              <div class="panel-head"><h3>Windows keyboard controls</h3><button class="om-btn is-sm" id="btn-open-win-kb">Open Control Panel</button></div>
+              <div class="panel-head">
+                <h3>Windows keyboard controls</h3>
+                <button class="om-btn is-sm" id="btn-open-win-kb">Control Panel</button>
+              </div>
               <div class="control-row">
                 <div class="control-label"><span>Repeat delay</span><span class="mono" id="win-delay-val">1 (Short)</span></div>
                 <input type="range" class="om-range" id="win-delay" min="0" max="3" step="1" value="1" />
@@ -327,15 +427,15 @@
                 <div class="control-label"><span>Repeat speed</span><span class="mono" id="win-speed-val">31 / 31</span></div>
                 <input type="range" class="om-range" id="win-speed" min="0" max="31" step="1" value="31" />
               </div>
-              <input type="text" class="om-input" placeholder="Hold any key here to test repeat feel…" style="margin-top:8px" />
+              <input type="text" class="om-input" placeholder="Hold any key to test repeat feel" />
               <div class="btn-row" style="margin-top:12px">
-                <button class="om-btn is-primary" id="btn-win-kb-apply">Apply Windows settings</button>
-                <button class="om-btn" id="btn-win-kb-reload">Reload</button>
+                <button class="om-btn is-sm" id="btn-win-kb-apply">Apply OS settings</button>
+                <button class="om-btn is-sm" id="btn-win-kb-reload">Reload</button>
               </div>
             </div>
 
             <div class="panel">
-              <div class="panel-head"><h3>App preferences & backup</h3></div>
+              <div class="panel-head"><h3>Preferences &amp; backups</h3></div>
               <div class="setting-row">
                 <div><strong>System tray mode</strong><div class="muted-sm">Minimize to Win32 tray icon with preset switcher</div></div>
                 <label class="switch-inline"><input type="checkbox" id="chk-tray-mode" /></label>
@@ -344,8 +444,8 @@
                 <div><strong>Config file</strong><div class="muted-sm mono" id="config-path-label">%APPDATA%\omnikeyboard\state.json</div></div>
                 <button class="om-btn is-sm" id="btn-open-config">Open folder</button>
               </div>
-              <div class="btn-row" style="margin-top:14px">
-                <button class="om-btn is-sm" id="btn-export-json">Export JSON backup</button>
+              <div class="btn-row" style="margin-top:12px">
+                <button class="om-btn is-sm" id="btn-export-json">Export JSON</button>
                 <button class="om-btn is-sm" id="btn-import-json">Import JSON</button>
                 <input type="file" id="import-json-file" accept=".json,application/json" class="hidden" />
                 <button class="om-btn is-sm" id="btn-export-hid">Export HID descriptors</button>
@@ -356,18 +456,18 @@
           <div class="panel" style="margin-top:16px">
             <div class="panel-head">
               <h3>Raw HID packet log</h3>
-              <button class="om-btn is-sm" id="btn-clear-logs">Clear log</button>
+              <button class="om-btn is-sm" id="btn-clear-logs">Clear</button>
             </div>
-            <div class="log-box mono" id="packet-log"><div class="muted">Waiting for HID packets…</div></div>
+            <div class="log-box mono" id="packet-log"><div class="muted">Waiting for HID packets</div></div>
           </div>
         </section>
 
-        <!-- OpenMouse Universal Keyboard Studio -->
+        <!-- OpenMouse Universal Device Studio -->
         <section class="page hidden" data-page="universal">
           <div class="panel" style="margin-bottom:16px">
             <div class="panel-head">
-              <div><h3 id="uni-title">Device studio</h3><span class="muted" id="uni-meta">OpenMouse driver</span></div>
-              <span class="badge is-accent">OpenMouse WebHID</span>
+              <div><h3 id="uni-title">Device studio</h3><span class="panel-sub" id="uni-meta">OpenMouse driver</span></div>
+              <span class="meta-quiet">OpenMouse WebHID</span>
             </div>
           </div>
           <div id="universal-studio-body"></div>
@@ -376,11 +476,43 @@
     </div>
   </div>
 
+  <!-- Floating Pending Changes Bar -->
+  <div class="pending-bar" id="pending-bar" aria-live="polite">
+    <span class="pending-text" id="pending-text">Unsaved lighting changes</span>
+    <div class="btn-row">
+      <button class="om-btn is-sm" id="btn-pending-discard">Discard</button>
+      <button class="om-btn is-sm is-primary" id="btn-pending-apply">Apply</button>
+    </div>
+  </div>
+
   <!-- Command Palette -->
   <div class="modal-backdrop hidden" id="cmd-backdrop">
-    <div class="cmd-modal" role="dialog" aria-label="Quick command palette">
-      <input type="text" id="cmd-input" class="cmd-input" placeholder="Type a command, page, mode, or theme…" autocomplete="off" />
+    <div class="cmd-modal" role="dialog" aria-label="Command palette">
+      <input type="text" id="cmd-input" class="cmd-input" placeholder="Jump to page, mode, theme, or action" autocomplete="off" />
       <div class="cmd-list" id="cmd-list"></div>
+    </div>
+  </div>
+
+  <!-- Shortcuts & About Modal -->
+  <div class="modal-backdrop hidden" id="help-backdrop">
+    <div class="cmd-modal" role="dialog" aria-label="Shortcuts and about">
+      <div class="panel-head" style="padding:16px 16px 0;margin-bottom:0">
+        <h3>Keyboard shortcuts</h3>
+        <button class="icon-btn" id="btn-close-help" aria-label="Close">×</button>
+      </div>
+      <div class="help-body">
+        <div class="shortcut-grid">
+          <div class="shortcut-item"><span>Command palette</span><kbd class="keycap">Ctrl K</kbd></div>
+          <div class="shortcut-item"><span>Apply to keyboard</span><kbd class="keycap">Ctrl S</kbd></div>
+          <div class="shortcut-item"><span>Save &amp; exit</span><kbd class="keycap">Ctrl Q</kbd></div>
+          <div class="shortcut-item"><span>Rescan devices</span><kbd class="keycap">Ctrl R</kbd></div>
+          <div class="shortcut-item"><span>Toggle sidebar</span><kbd class="keycap">Ctrl B</kbd></div>
+          <div class="shortcut-item"><span>Switch tabs</span><kbd class="keycap">1 – 6</kbd></div>
+          <div class="shortcut-item"><span>Undo / redo paint</span><kbd class="keycap">Ctrl Z / Y</kbd></div>
+          <div class="shortcut-item"><span>Shortcuts modal</span><kbd class="keycap">?</kbd></div>
+        </div>
+        <div class="muted-sm">OmniKeyboard v0.2.0 · Offline native Rust shell (`tao` + `wry`) · Licensed AGPL-3.0-or-later</div>
+      </div>
     </div>
   </div>
 

@@ -26,7 +26,7 @@
 
   <br />
 
-  <img src="docs/screenshot.png" alt="OmniKeyboard v0.1.0 showing the sculpted keycap logo, live synced Cosmic Byte Firefly (04D9:A1CD, FW 0x0401), 87-key TKL preview, and OpenMouse ecosystem" width="100%" />
+  <img src="docs/screenshot.png" alt="OmniKeyboard v0.2.0 showing the sculpted keycap logo, Cobalt OKLCH design system, live synced Cosmic Byte Firefly (04D9:A1CD, FW 0x0401), and OpenMouse drivers" width="100%" />
 
   <p><sub><em>Pure-Rust <code>wry</code> + <code>tao</code> shell · Native Win32 WebHID bridge · Offline <code>@openmouse/keyboard-protocol</code> bundle · Zero Node.js at runtime</em></sub></p>
 
@@ -46,12 +46,12 @@ Sibling project to **[OmniMouse](https://github.com/w1tneess/omnimouse)** — sh
 
 ## Download & Install
 
-Grab **`v0.1.0`** from **[GitHub Releases](https://github.com/w1tneess/omnikeyboard/releases/tag/v0.1.0)**:
+Grab **`v0.2.0`** from **[GitHub Releases](https://github.com/w1tneess/omnikeyboard/releases/tag/v0.2.0)**:
 
 | Artifact | Best For | Details |
 | :--- | :--- | :--- |
-| **[`OmniKeyboard-Setup-0.1.0.exe`](https://github.com/w1tneess/omnikeyboard/releases/download/v0.1.0/OmniKeyboard-Setup-0.1.0.exe)** | Most users | Per-user Inno Setup 6 installer (no admin prompt required), Start Menu shortcut, optional Desktop shortcut, clean uninstaller. |
-| **[`omnikeyboard.exe`](https://github.com/w1tneess/omnikeyboard/releases/download/v0.1.0/omnikeyboard.exe)** | Portable use | Single offline executable containing the Rust HID engine, 17+ keyboard protocol drivers, 36 per-key designs, and DM Sans font. |
+| **[`OmniKeyboard-Setup-0.2.0.exe`](https://github.com/w1tneess/omnikeyboard/releases/download/v0.2.0/OmniKeyboard-Setup-0.2.0.exe)** | Most users | Per-user Inno Setup 6 installer (no admin prompt required), Start Menu shortcut, optional Desktop shortcut, clean uninstaller. |
+| **[`omnikeyboard.exe`](https://github.com/w1tneess/omnikeyboard/releases/download/v0.2.0/omnikeyboard.exe)** | Portable use | Single offline executable containing the Rust HID engine, 17+ keyboard protocol drivers, 36 per-key designs, and DM Sans font. |
 | **[`SHA256SUMS.txt`](https://github.com/w1tneess/omnikeyboard/releases/download/v0.1.0/SHA256SUMS.txt)** | Verification | SHA-256 hashes for verifying both downloads. |
 
 > [!NOTE]
@@ -122,8 +122,12 @@ OmniKeyboard embeds OpenMouse's [`@openmouse/keyboard-protocol`](https://github.
 | `Ctrl + K` | Open **Command Palette** |
 | `Ctrl + S` | Apply active lighting or per-key design to keyboard |
 | `Ctrl + Q` | **Save &amp; exit** (flush state and quit cleanly) |
+| `Ctrl + R` | Rescan connected keyboards |
 | `Ctrl + B` | Collapse / expand sidebar |
-| `Esc` | Dismiss Command Palette |
+| `1` – `6` | Switch tabs (`Overview` through `Windows & HID`) |
+| `Ctrl + Z` / `Y` | Undo / redo in **Per-key** studio |
+| `?` | Open **Keyboard shortcuts** modal |
+| `Esc` | Dismiss open modals |
 
 ---
 

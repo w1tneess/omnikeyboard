@@ -2,6 +2,20 @@
 
 All notable changes to **OmniKeyboard** are documented in this file.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- **Floating Pending Changes Bar** (`Discard` / `Apply`) whenever draft lighting or per-key edits diverge from the last applied hardware state.
+- **Per-Key Studio power tools:** Undo/Redo (`Ctrl+Z` / `Ctrl+Y`, 40-step stack), Left→Right **Mirror**, **Zone Masks** (`WASD`, `Arrows`, `Modifiers`, `F-row`), and single-design JSON Export/Import.
+- **Key Tester & Switch Diagnostics:** live Keys/sec (CPS), inter-key latency (ms), **87-key coverage bar**, **switch chatter detector** (flags bounce under `35 ms`), real-time OS lock pills (`Caps`, `Num`, `Scroll`), and opt-in synthesized Web Audio mechanical key-click.
+- **Overview quick bar:** inline Brightness slider, Pause/Resume preview, Dim 25%, and Lights off controls.
+- **Shortcuts & About modal (`?`):** keycap-styled shortcut legend covering `Ctrl+K`, `Ctrl+S`, `Ctrl+Q`, `Ctrl+R`, `Ctrl+B`, `1–6`, `Ctrl+Z/Y`, and `?`.
+- **Accessibility media queries:** `prefers-reduced-motion`, `prefers-reduced-transparency`, and `prefers-contrast: more`.
+
+### Changed
+- **Unslopped Cobalt Design System:** cool-slate neutral ramp (constant OKLCH `255°` hue), single Cobalt accent (`#61a9f6`, `H=252°`) separated by `100°` from muted Sage `--ok` (`#72c38a`, `H=152°`), quiet chrome with no colored glows, strict 4px spacing grid, single primary fill per view, and translucent `backdrop-filter` sticky header.
+- **Sculpted 3D Keycap Logo:** matte anodized titanium isometric keycap over a recessed cross-stem switch (`16–256 px` ICO, PNGs, and Inno Setup banners).
+
 ## [0.1.0] - 2026-12-22
 
 ### Added

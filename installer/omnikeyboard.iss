@@ -2,7 +2,7 @@
 ; Build with: "%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe" installer\omnikeyboard.iss
 
 #define MyAppName "OmniKeyboard"
-#define MyAppVersion "0.1.0"
+#define MyAppVersion "0.2.0"
 #define MyAppPublisher "w1tneess"
 #define MyAppURL "https://github.com/w1tneess/omnikeyboard"
 #define MyAppExeName "omnikeyboard.exe"
