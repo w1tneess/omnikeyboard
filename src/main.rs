@@ -197,7 +197,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let ipc_proxy = event_loop.create_proxy();
     let webview = WebViewBuilder::new()
-        .with_background_color((12, 13, 15, 255))
+        .with_background_color((12, 15, 18, 255))
         .with_custom_protocol("app".into(), |_id, req| serve_asset(req.uri().path()))
         .with_ipc_handler(move |req| {
             let _ = ipc_proxy.send_event(UserEvent::Ipc(req.body().clone()));

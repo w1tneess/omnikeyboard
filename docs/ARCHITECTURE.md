@@ -8,7 +8,7 @@ OmniKeyboard is a single-binary pure-Rust Windows desktop application (`wry` + `
 | --- | --- |
 | `build.rs` | Compiles `assets/omnikeyboard.ico` via Windows Kits `rc.exe` into the executable's PE icon resource (zero external crates). |
 | `assets/omnikeyboard.ico` / `icon-64.rgba` | Multi-resolution Windows icon (`16–256 px`) and runtime window RGBA icon. |
-| `installer/omnikeyboard.iss` | Inno Setup 6 Windows installer definition producing `OmniKeyboard-Setup-<ver>.exe` with custom obsidian/emerald banners, per-user install, shortcuts, and clean uninstaller. |
+| `installer/omnikeyboard.iss` | Inno Setup 6 Windows installer definition producing `OmniKeyboard-Setup-<ver>.exe` with custom obsidian/cobalt banners, per-user install, shortcuts, and clean uninstaller. |
 | `scripts/bundle-openmouse-keyboard-protocol.mjs` | Reproducible `esbuild` script bundling `OpenMouse-Project/keyboard-protocol` (`93160d97c15a0169440eac005f116e72a60f5742`) into `ui/protocol/om-keyboard-protocol.js`. |
 | `src/main.rs` | `tao` native window (`1280×840`, min `980×660`), Windows 11 dark titlebar, embedded RGBA icon, `wry` custom protocol asset server, async `GhidCall` RPC dispatch, `Save & exit`, opt-in tray/auto-switch orchestration, and `450 ms` UI tick push loop. |
 | `src/hid_generic.rs` | Generic Win32 WebHID bridge enumerating connected HID collections with real `ReportID` lists, async open/close, `HidD_SetFeature` / `HidD_GetFeature` / `WriteFile`, and `CancelIoEx`-backed `inputreport` threads. |

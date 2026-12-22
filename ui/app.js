@@ -97,7 +97,7 @@
     const ctx = canvas.getContext("2d");
     ctx.scale(dpr, dpr);
     ctx.clearRect(0, 0, w, h);
-    const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#5dde89";
+    const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#61a9f6";
     ctx.font = '500 11px "Cascadia Mono", Consolas, monospace';
     ctx.fillStyle = accent;
     const ramp = " .:-=+*#%@";
@@ -208,7 +208,7 @@
       el.style.borderColor = "";
       el.style.borderBottomColor = "";
     } else {
-      el.style.background = `linear-gradient(180deg, rgba(${r},${g},${b},0.34) 0%, rgba(${r},${g},${b},0.16) 55%, rgba(${Math.round(r*0.45)},${Math.round(g*0.45)},${Math.round(b*0.45)},0.32) 100%), #181b20`;
+      el.style.background = `linear-gradient(180deg, rgba(${r},${g},${b},0.34) 0%, rgba(${r},${g},${b},0.16) 55%, rgba(${Math.round(r*0.45)},${Math.round(g*0.45)},${Math.round(b*0.45)},0.32) 100%), var(--key-cap)`;
       el.style.borderColor = `rgba(${r},${g},${b},0.72)`;
       el.style.borderBottomColor = `rgba(${Math.round(r*0.55)},${Math.round(g*0.55)},${Math.round(b*0.55)},0.9)`;
       el.style.boxShadow = `0 0 14px rgba(${r},${g},${b},0.38), inset 0 1px 0 rgba(255,255,255,0.12), inset 0 0 10px rgba(${r},${g},${b},0.18)`;
@@ -338,7 +338,7 @@
   function renderPalette() {
     const row = document.getElementById("fx-palette");
     if (!row) return;
-    const hex = rgbToHex(state.draft_lighting.custom_rgb || [93, 222, 137]);
+    const hex = rgbToHex(state.draft_lighting.custom_rgb || [97, 169, 246]);
     row.innerHTML = PALETTE.map((p, i) =>
       `<button class="pal-btn ${state.draft_lighting.color === i ? "is-active" : ""}" data-slot="${i}" title="${p.name}" style="--sw:${rgbToHex(p.rgb)}"></button>`
     ).join("") + `<label class="color-chip-input" title="Custom color (slot 6)"><input type="color" id="fx-custom-color" value="${hex}" /><span class="mono" id="fx-custom-lbl">Custom</span></label>`;

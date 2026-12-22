@@ -8,7 +8,7 @@
 
   <p>
     <a href="https://github.com/w1tneess/omnikeyboard/actions/workflows/ci.yml"><img src="https://github.com/w1tneess/omnikeyboard/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-    <a href="https://github.com/w1tneess/omnikeyboard/releases/latest"><img src="https://img.shields.io/github/v/release/w1tneess/omnikeyboard?color=5dde89&amp;label=release" alt="Latest release" /></a>
+    <a href="https://github.com/w1tneess/omnikeyboard/releases/latest"><img src="https://img.shields.io/github/v/release/w1tneess/omnikeyboard?color=61a9f6&amp;label=release" alt="Latest release" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--or--later-3b82f6" alt="License: AGPL-3.0-or-later" /></a>
     <img src="https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078d4" alt="Windows 10 / 11" />
     <img src="https://img.shields.io/badge/drivers-17%2B%20brands-22d3ee" alt="17+ keyboard brands" />
@@ -90,7 +90,7 @@ OmniKeyboard embeds OpenMouse's [`@openmouse/keyboard-protocol`](https://github.
       <h3>Per-Key RGB Painter &amp; 36 Designs</h3>
       <ul>
         <li>Interactive click-and-drag 87-key staggered TKL painter with Brush, Eraser (or right-click), Row Fill, Eyedropper, Fill All, and Clear.</li>
-        <li><strong>36 ready-made designs</strong> (Emerald Pulse, Synthwave, Aurora, Fire, Ocean, Rainbow, Cyberpunk, Vaporwave, Matrix, Galaxy, Hearts, FPS Gamer, Vim Pro, and more).</li>
+        <li><strong>36 ready-made designs</strong> (Cobalt Pulse, Synthwave, Aurora, Fire, Ocean, Rainbow, Cyberpunk, Vaporwave, Matrix, Galaxy, Hearts, FPS Gamer, Vim Pro, and more).</li>
         <li>Uploads directly to <code>User Define 1</code> (<code>0x33</code>) across 4 × 128-byte pages.</li>
       </ul>
     </td>
@@ -164,7 +164,7 @@ omnikeyboard/
 ├── .github/                  # Windows CI workflow & bug/feature issue templates
 ├── assets/                   # Logo SVG/PNGs, icon-64.rgba & multi-size omnikeyboard.ico
 ├── docs/                     # PROTOCOL.md & ARCHITECTURE.md
-├── installer/                # Inno Setup 6 script & obsidian/emerald wizard banners
+├── installer/                # Inno Setup 6 script & obsidian/cobalt wizard banners
 ├── scripts/                  # Reproducible @openmouse/keyboard-protocol offline bundler
 ├── src/
 │   ├── main.rs               # tao/wry shell, offline server, async IPC, tray & auto-switch
