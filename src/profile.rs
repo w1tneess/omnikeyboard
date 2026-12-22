@@ -48,7 +48,7 @@ fn default_true() -> bool {
 }
 
 fn default_theme() -> String {
-    "emerald".to_string()
+    "cobalt".to_string()
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -85,16 +85,16 @@ impl Default for AppState {
 
         let presets = vec![
             LightingPreset {
-                id: "emerald-wave".into(),
-                name: "Emerald Wave".into(),
+                id: "cobalt-wave".into(),
+                name: "Cobalt Wave".into(),
                 kind: "mode".into(),
                 lighting: FireflyLighting {
                     mode: 6,
                     brightness: 63,
                     speed: 4,
                     direction: 1,
-                    color: 4,
-                    custom_rgb: [93, 222, 137],
+                    color: 6,
+                    custom_rgb: [97, 169, 246],
                 },
                 per_key_colors: BTreeMap::new(),
             },
@@ -157,11 +157,11 @@ impl Default for AppState {
         ];
 
         Self {
-            theme: "emerald".into(),
+            theme: "cobalt".into(),
             tray_mode: false,
             auto_switch_enabled: false,
-            last_custom_rgb: [93, 222, 137],
-            active_preset_id: Some("emerald-wave".into()),
+            last_custom_rgb: [97, 169, 246],
+            active_preset_id: Some("cobalt-wave".into()),
             draft_lighting: FireflyLighting::default(),
             draft_per_key: BTreeMap::new(),
             presets,
@@ -173,9 +173,9 @@ impl Default for AppState {
 impl AppState {
     pub fn normalized(&self) -> Self {
         let mut s = self.clone();
-        let valid_themes = ["emerald", "ice", "amber", "violet", "crimson", "mono"];
+        let valid_themes = ["cobalt", "glacier", "iris", "copper", "sage", "silver"];
         if !valid_themes.contains(&s.theme.as_str()) {
-            s.theme = "emerald".into();
+            s.theme = "cobalt".into();
         }
         s.draft_lighting = s.draft_lighting.normalized();
         s.draft_per_key.retain(|&k, _| k < 128);

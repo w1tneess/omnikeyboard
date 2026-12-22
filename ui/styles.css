@@ -10,34 +10,40 @@
   --font-sans: "DM Sans", "Segoe UI Variable", system-ui, -apple-system, sans-serif;
   --font-mono: "Cascadia Mono", "JetBrains Mono", ui-monospace, Consolas, monospace;
 
-  --ink-0: #07080a;
-  --ink-1: #0b0c0e;
-  --ground: #0a0b0d;
-  --solid-1: #111316;
-  --solid-2: #171a1f;
-  --well: #08090b;
-  --plate: #060708;
-  --tint-rgb: 214 228 240;
+  /* Cool-slate neutral ramp (constant OKLCH hue 255°) */
+  --ink-0: #080a0d;
+  --ink-1: #0c0f12;
+  --ground: #0c0f12;
+  --solid-1: #121519;
+  --solid-2: #191d22;
+  --well: #06080b;
+  --plate: #050709;
+  --tint-rgb: 196 212 232;
 
-  --text-1: #f2f4f7;
-  --text-2: #b4bac2;
-  --text-3: #828994;
-  --text-4: #545b66;
+  --text-1: #edf0f4;
+  --text-2: #b5bbc2;
+  --text-3: #828890;
+  --text-4: #565b62;
 
-  --line-1: rgb(var(--tint-rgb) / 0.06);
-  --line-2: rgb(var(--tint-rgb) / 0.11);
-  --line-3: rgb(var(--tint-rgb) / 0.19);
+  --line-1: rgb(var(--tint-rgb) / 0.065);
+  --line-2: rgb(var(--tint-rgb) / 0.115);
+  --line-3: rgb(var(--tint-rgb) / 0.195);
 
   --surface-1: rgb(var(--tint-rgb) / 0.032);
   --surface-2: rgb(var(--tint-rgb) / 0.058);
-  --surface-3: rgb(var(--tint-rgb) / 0.092);
-  --sheen: linear-gradient(180deg, rgb(255 255 255 / 0.034), rgb(255 255 255 / 0) 52%);
-  --lit-edge: inset 0 1px 0 rgb(255 255 255 / 0.065);
+  --surface-3: rgb(var(--tint-rgb) / 0.095);
+  --sheen: linear-gradient(180deg, rgb(255 255 255 / 0.032), rgb(255 255 255 / 0) 52%);
+  --lit-edge: inset 0 1px 0 rgb(255 255 255 / 0.062);
 
-  --ok: #5dde89;
-  --warn: #f2b84b;
-  --bad: #ff6b6b;
-  --info: #67d8ff;
+  /* Semantic status hues — each >= 34° OKLCH from default Cobalt accent (252°) */
+  --ok: #72c38a;
+  --ok-rgb: 114 195 138;
+  --warn: #e2b254;
+  --warn-rgb: 226 178 84;
+  --bad: #ef736e;
+  --bad-rgb: 239 115 110;
+  --info: #57c1dd;
+  --info-rgb: 87 193 221;
 
   --r-xs: 4px;
   --r-sm: 6px;
@@ -46,21 +52,22 @@
   --r-xl: 19px;
   --ease: cubic-bezier(0.2, 0.72, 0.2, 1);
 
-  --shadow-panel: var(--lit-edge), 0 0 0 1px rgb(var(--tint-rgb) / 0.068), 0 14px 36px -22px rgb(0 0 0 / 0.92);
-  --shadow-float: var(--lit-edge), 0 0 0 1px rgb(var(--tint-rgb) / 0.11), 0 26px 64px -18px rgb(0 0 0 / 0.95);
-  --shadow-btn: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 1px 2px rgb(0 0 0 / 0.45);
+  --shadow-panel: var(--lit-edge), 0 0 0 1px rgb(var(--tint-rgb) / 0.072), 0 14px 36px -22px rgb(0 0 0 / 0.92);
+  --shadow-float: var(--lit-edge), 0 0 0 1px rgb(var(--tint-rgb) / 0.12), 0 26px 64px -18px rgb(0 0 0 / 0.95);
+  --shadow-btn: inset 0 1px 0 rgb(255 255 255 / 0.075), 0 1px 2px rgb(0 0 0 / 0.45);
 
-  --accent: #5dde89;
-  --accent-rgb: 93 222 137;
-  --on-accent: #05140b;
+  /* Default theme: Cobalt (OKLCH L=0.72 C=0.135 H=252°) */
+  --accent: #61a9f6;
+  --accent-rgb: 97 169 246;
+  --on-accent: #071222;
 }
 
-[data-theme="emerald"] { --accent: #5dde89; --accent-rgb: 93 222 137; --on-accent: #05140b; }
-[data-theme="ice"]     { --accent: #67d8ff; --accent-rgb: 103 216 255; --on-accent: #05131a; }
-[data-theme="amber"]   { --accent: #f2b84b; --accent-rgb: 242 184 75; --on-accent: #181104; }
-[data-theme="violet"]  { --accent: #a78bfa; --accent-rgb: 167 139 250; --on-accent: #110b22; }
-[data-theme="crimson"] { --accent: #ff6b6b; --accent-rgb: 255 107 107; --on-accent: #1d0707; }
-[data-theme="mono"]    { --accent: #e5e8ec; --accent-rgb: 229 232 236; --on-accent: #0c0d0f; }
+[data-theme="cobalt"]  { --accent: #61a9f6; --accent-rgb: 97 169 246; --on-accent: #071222; }
+[data-theme="glacier"] { --accent: #67c8db; --accent-rgb: 103 200 219; --on-accent: #06141a; }
+[data-theme="iris"]    { --accent: #9e97f2; --accent-rgb: 158 151 242; --on-accent: #120d26; }
+[data-theme="copper"]  { --accent: #e1985e; --accent-rgb: 225 152 94; --on-accent: #1a0f05; }
+[data-theme="sage"]    { --accent: #72be96; --accent-rgb: 114 190 150; --on-accent: #07150e; }
+[data-theme="silver"]  { --accent: #d8dbdf; --accent-rgb: 216 219 223; --on-accent: #0d0f12; }
 
 :root, [data-theme] {
   --accent-soft: rgb(var(--accent-rgb) / 0.13);
@@ -199,7 +206,7 @@ code { background: var(--surface-2); padding: 1px 5px; border-radius: var(--r-xs
 }
 .device-chip-top { display: flex; align-items: center; gap: 7px; font-size: 12px; }
 .status-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--warn); flex: 0 0 7px; }
-.status-dot.is-ok { background: var(--ok); box-shadow: 0 0 8px rgb(93 222 137 / 0.8); }
+.status-dot.is-ok { background: var(--ok); box-shadow: 0 0 8px rgb(var(--ok-rgb) / 0.72); }
 .device-chip-link { font-weight: 500; flex: 1; }
 .device-chip-meta { font-size: 10.5px; color: var(--text-3); }
 
@@ -271,8 +278,11 @@ code { background: var(--surface-2); padding: 1px 5px; border-radius: var(--r-xs
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 6px 18px -6px rgb(var(--accent-rgb) / 0.55);
 }
 .om-btn.is-primary:hover { filter: brightness(1.07); }
-.om-btn.is-danger { color: var(--bad); border-color: rgb(255 107 107 / 0.35); background: rgb(255 107 107 / 0.06); }
-.om-btn.is-danger:hover { background: rgb(255 107 107 / 0.14); }
+.om-btn.is-selected {
+  background: var(--accent-soft); color: var(--text-1); border-color: var(--accent-line);
+}
+.om-btn.is-danger { color: var(--bad); border-color: rgb(var(--bad-rgb) / 0.35); background: rgb(var(--bad-rgb) / 0.06); }
+.om-btn.is-danger:hover { background: rgb(var(--bad-rgb) / 0.14); }
 .btn-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
 .badge {
@@ -281,8 +291,8 @@ code { background: var(--surface-2); padding: 1px 5px; border-radius: var(--r-xs
   background: var(--surface-2); color: var(--text-2); border: 1px solid var(--line-1);
 }
 .badge.is-accent { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-line); }
-.badge.is-ok { background: rgb(93 222 137 / 0.13); color: var(--ok); border-color: rgb(93 222 137 / 0.34); }
-.badge.is-warn { background: rgb(242 184 75 / 0.14); color: var(--warn); border-color: rgb(242 184 75 / 0.35); }
+.badge.is-ok { background: rgb(var(--ok-rgb) / 0.13); color: var(--ok); border-color: rgb(var(--ok-rgb) / 0.34); }
+.badge.is-warn { background: rgb(var(--warn-rgb) / 0.14); color: var(--warn); border-color: rgb(var(--warn-rgb) / 0.35); }
 
 /* ── Controls (Range sliders with fill + Pill switches) ────────────────────── */
 .control-row { margin-bottom: 15px; }

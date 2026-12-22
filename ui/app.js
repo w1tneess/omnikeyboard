@@ -15,12 +15,12 @@
     { name: "Magenta", rgb: [255, 0, 255] },
   ];
   const THEMES = [
-    { id: "emerald", color: "#5dde89", name: "Emerald" },
-    { id: "ice", color: "#67d8ff", name: "Ice" },
-    { id: "amber", color: "#f2b84b", name: "Amber" },
-    { id: "violet", color: "#a78bfa", name: "Violet" },
-    { id: "crimson", color: "#ff6b6b", name: "Crimson" },
-    { id: "mono", color: "#e5e8ec", name: "Mono" },
+    { id: "cobalt", color: "#61a9f6", name: "Cobalt" },
+    { id: "glacier", color: "#67c8db", name: "Glacier" },
+    { id: "iris", color: "#9e97f2", name: "Iris" },
+    { id: "copper", color: "#e1985e", name: "Copper" },
+    { id: "sage", color: "#72be96", name: "Sage" },
+    { id: "silver", color: "#d8dbdf", name: "Silver" },
   ];
   const DELAY_LABELS = ["0 (Shortest)", "1 (Short)", "2 (Medium)", "3 (Longest)"];
   const PAGE_LABELS = {
@@ -29,12 +29,12 @@
   };
 
   let state = {
-    theme: "emerald",
+    theme: "cobalt",
     tray_mode: false,
     auto_switch_enabled: false,
-    last_custom_rgb: [93, 222, 137],
+    last_custom_rgb: [97, 169, 246],
     active_preset_id: null,
-    draft_lighting: { mode: 6, brightness: 63, speed: 4, direction: 1, color: 6, custom_rgb: [93, 222, 137] },
+    draft_lighting: { mode: 6, brightness: 63, speed: 4, direction: 1, color: 6, custom_rgb: [97, 169, 246] },
     draft_per_key: {},
     presets: [],
     app_rules: [],
@@ -43,7 +43,7 @@
   let activePage = "overview";
   let hoverMode = null;
   let pkTool = "brush";
-  let pkColor = [93, 222, 137];
+  let pkColor = [97, 169, 246];
   let pkPainting = false;
   let pkEraseDrag = false;
   let designCat = "All";
@@ -194,7 +194,7 @@
   }
 
   function activeColorForMode(lighting) {
-    if (lighting.color === 6) return lighting.custom_rgb || [93, 222, 137];
+    if (lighting.color === 6) return lighting.custom_rgb || [97, 169, 246];
     return (PALETTE[lighting.color] || PALETTE[0]).rgb;
   }
 
@@ -419,7 +419,7 @@
     const strip = document.getElementById("overview-presets");
     if (strip) {
       strip.innerHTML = state.presets.map((p) =>
-        `<button class="om-btn is-sm ${state.active_preset_id === p.id ? "is-primary" : ""}" data-apply-preset="${esc(p.id)}">${esc(p.name)}</button>`
+        `<button class="om-btn is-sm ${state.active_preset_id === p.id ? "is-selected" : ""}" data-apply-preset="${esc(p.id)}">${esc(p.name)}</button>`
       ).join("") || `<span class="muted">No saved presets</span>`;
       strip.querySelectorAll("[data-apply-preset]").forEach((b) => b.addEventListener("click", () => applyPresetById(b.dataset.applyPreset)));
     }
@@ -650,7 +650,7 @@
         if (msg.win_kb) winKb = msg.win_kb;
         if (msg.config_path) document.getElementById("config-path-label").textContent = msg.config_path;
         if (msg.version) document.getElementById("app-version-label").textContent = `v${msg.version} · 17+ brands`;
-        applyTheme(state.theme || "emerald", false);
+        applyTheme(state.theme || "cobalt", false);
         document.getElementById("chk-tray-mode").checked = Boolean(state.tray_mode);
         syncEffectsUi();
         updatePerKeyBoard();
@@ -694,7 +694,7 @@
       }
       case "state_replaced":
         state = msg.state;
-        applyTheme(state.theme || "emerald", false);
+        applyTheme(state.theme || "cobalt", false);
         syncEffectsUi();
         updatePerKeyBoard();
         renderPresetsAndRules();
@@ -761,7 +761,7 @@
 
     // Per-key studio
     const pkSwatches = document.getElementById("pk-swatches");
-    pkSwatches.innerHTML = [[93, 222, 137], [103, 216, 255], [255, 0, 140], [255, 68, 68], [242, 184, 75], [167, 139, 250], [255, 255, 255]]
+    pkSwatches.innerHTML = [[97, 169, 246], [103, 200, 219], [158, 151, 242], [239, 115, 110], [225, 152, 94], [114, 195, 138], [237, 240, 244]]
       .map((rgb) => `<button class="sw-dot" style="--sw:${rgbToHex(rgb)}" data-rgb="${rgbToHex(rgb)}"></button>`).join("");
     pkSwatches.querySelectorAll(".sw-dot").forEach((s) => s.addEventListener("click", () => { pkColor = hexToRgb(s.dataset.rgb); syncPkColorUi(); }));
     document.getElementById("pk-color").addEventListener("input", (e) => { pkColor = hexToRgb(e.target.value); syncPkColorUi(); });

@@ -69,7 +69,7 @@ impl Default for FireflyLighting {
             speed: 4,
             direction: 1,
             color: CUSTOM_COLOR_SLOT,
-            custom_rgb: [93, 222, 137],
+            custom_rgb: [97, 169, 246],
         }
     }
 }

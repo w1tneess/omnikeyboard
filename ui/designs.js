@@ -112,7 +112,7 @@
   const VIM = new Set(["H", "J", "K", "L", "Esc", "I", "V", ":", ";"]);
 
   const DESIGNS = [
-    { id: "emerald-pulse", name: "Emerald Pulse", cat: "Studio", fn: (x, y) => grad([[0, [20, 60, 44]], [0.5, [93, 222, 137]], [1, [24, 150, 180]]], x / MAX_X * 0.7 + (1 - y / MAX_Y) * 0.3) },
+    { id: "cobalt-pulse", name: "Cobalt Pulse", cat: "Studio", fn: (x, y) => grad([[0, [18, 38, 72]], [0.5, [97, 169, 246]], [1, [87, 193, 221]]], x / MAX_X * 0.7 + (1 - y / MAX_Y) * 0.3) },
     { id: "synthwave", name: "Synthwave", cat: "Neon", fn: (x, y) => grad([[0, [255, 0, 120]], [0.5, [140, 0, 255]], [1, [0, 220, 255]]], x / MAX_X * 0.65 + (1 - y / MAX_Y) * 0.35) },
     { id: "sunset", name: "Sunset", cat: "Nature", fn: (x, y) => grad([[0, [90, 0, 200]], [0.35, [255, 0, 140]], [0.7, [255, 80, 0]], [1, [255, 190, 0]]], y / MAX_Y) },
     { id: "aurora", name: "Aurora", cat: "Nature", fn: (x, y) => { const b = 0.5 + 0.5 * Math.sin(x * 0.55 + y * 0.9); const c = grad([[0, [0, 255, 120]], [0.5, [0, 170, 255]], [1, [170, 0, 255]]], b); const f = 0.35 + 0.65 * (1 - y / MAX_Y); return [c[0] * f, c[1] * f, c[2] * f]; } },
