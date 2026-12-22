@@ -1,0 +1,14 @@
+# Rust build output
+/target/
+/dist/
+
+# Debug / IDE / OS files
+*.pdb
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local app state
+state.json

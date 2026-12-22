@@ -1,0 +1,36 @@
+[package]
+name = "omnikeyboard"
+version = "0.1.0"
+edition = "2021"
+description = "Universal native Rust Windows keyboard studio — 17+ brands via OpenMouse + verified Cosmic Byte Firefly (04D9:A1CD)"
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/w1tneess/omnikeyboard"
+keywords = ["keyboard", "hid", "windows", "openmouse", "rgb"]
+categories = ["hardware-support", "gui"]
+
+[dependencies]
+http = "1.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tao = "0.33"
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Devices_HumanInterfaceDevice",
+    "Win32_Devices_DeviceAndDriverInstallation",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Threading",
+    "Win32_Security",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Input_KeyboardAndMouse",
+] }
+wry = "0.51"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
