@@ -13,7 +13,7 @@
     <aside class="sidebar" id="sidebar" aria-label="Navigation">
       <div class="brand-row">
         <div class="brand-mark-logo" aria-hidden="true">
-          <img src="./logo.svg" alt="" width="30" height="30" />
+          <img src="./logo.png" alt="OmniKeyboard" width="34" height="34" />
         </div>
         <div class="brand-text">
           <span class="brand-title">OmniKeyboard</span>
@@ -134,10 +134,11 @@
               <span class="kpi-label">Flash guard</span>
               <strong class="kpi-val mono" id="kpi-guard">0 / 60</strong>
               <span class="kpi-meta" id="kpi-guard-meta">Writes/hr · ≥ 2.0 s gap</span>
+              <div class="kpi-meter"><div class="kpi-meter-fill" id="kpi-guard-fill"></div></div>
             </div>
           </div>
 
-          <div class="panel hero-kb-panel" style="margin-top:16px">
+          <div class="panel is-hero hero-kb-panel" style="margin-top:16px">
             <div class="panel-head">
               <div>
                 <h3>Live keyboard preview</h3>
@@ -221,6 +222,7 @@
                 <span class="muted">Click or drag to paint keys · right-click to erase · uploads to User Define 1 (<code>0x33</code>)</span>
               </div>
               <div class="btn-row">
+                <span class="badge mono" id="pk-hover-info">Hover a key</span>
                 <span class="badge mono" id="pk-count">0 keys lit</span>
                 <button class="om-btn is-sm is-primary" id="btn-pk-upload">Upload to keyboard</button>
               </div>

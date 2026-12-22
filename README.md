@@ -26,6 +26,8 @@
 
   <br />
 
+  <img src="docs/screenshot.png" alt="OmniKeyboard v0.1.0 showing the sculpted keycap logo, live synced Cosmic Byte Firefly (04D9:A1CD, FW 0x0401), 87-key TKL preview, and OpenMouse ecosystem" width="100%" />
+
   <p><sub><em>Pure-Rust <code>wry</code> + <code>tao</code> shell · Native Win32 WebHID bridge · Offline <code>@openmouse/keyboard-protocol</code> bundle · Zero Node.js at runtime</em></sub></p>
 
 </div>

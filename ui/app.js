@@ -130,6 +130,8 @@
   function buildBoard(containerId, interactive = false) {
     const host = document.getElementById(containerId);
     if (!host) return null;
+    const plate = document.createElement("div");
+    plate.className = "kb-plate";
     const board = document.createElement("div");
     board.className = "kb-board";
     const keyEls = [];
@@ -151,6 +153,11 @@
           paintKey(k, pkEraseDrag);
         });
         el.addEventListener("pointerenter", () => {
+          const info = document.getElementById("pk-hover-info");
+          if (info) {
+            const c = state.draft_per_key[k.led];
+            info.textContent = c ? `${k.label} · LED ${k.led} · ${rgbToHex(c)}` : `${k.label} · LED ${k.led} · Off`;
+          }
           if (pkPainting) paintKey(k, pkEraseDrag);
         });
         el.addEventListener("contextmenu", (e) => e.preventDefault());
@@ -158,8 +165,9 @@
       board.appendChild(el);
       keyEls.push({ k, el });
     }
+    plate.appendChild(board);
     host.innerHTML = "";
-    host.appendChild(board);
+    host.appendChild(plate);
     return keyEls;
   }
 
@@ -194,15 +202,24 @@
     const r = Math.round(rgb[0] * brFactor);
     const g = Math.round(rgb[1] * brFactor);
     const b = Math.round(rgb[2] * brFactor);
-    if (r + g + b < 8) {
+    if (r + g + b < 10) {
       el.style.background = "";
       el.style.boxShadow = "";
       el.style.borderColor = "";
+      el.style.borderBottomColor = "";
     } else {
-      el.style.background = `linear-gradient(180deg, rgba(${r},${g},${b},0.34), rgba(${r},${g},${b},0.14))`;
-      el.style.borderColor = `rgba(${r},${g},${b},0.65)`;
-      el.style.boxShadow = `0 0 10px rgba(${r},${g},${b},0.28), inset 0 0 8px rgba(${r},${g},${b},0.14)`;
+      el.style.background = `linear-gradient(180deg, rgba(${r},${g},${b},0.34) 0%, rgba(${r},${g},${b},0.16) 55%, rgba(${Math.round(r*0.45)},${Math.round(g*0.45)},${Math.round(b*0.45)},0.32) 100%), #181b20`;
+      el.style.borderColor = `rgba(${r},${g},${b},0.72)`;
+      el.style.borderBottomColor = `rgba(${Math.round(r*0.55)},${Math.round(g*0.55)},${Math.round(b*0.55)},0.9)`;
+      el.style.boxShadow = `0 0 14px rgba(${r},${g},${b},0.38), inset 0 1px 0 rgba(255,255,255,0.12), inset 0 0 10px rgba(${r},${g},${b},0.18)`;
     }
+  }
+
+  function updateRangeFill(el) {
+    if (!el) return;
+    const min = Number(el.min || 0), max = Number(el.max || 100), val = Number(el.value || 0);
+    const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+    el.style.setProperty("--pct", `${pct}%`);
   }
 
   function hslRgb(h) {
@@ -347,9 +364,11 @@
     const l = state.draft_lighting;
     renderModeGrid();
     renderPalette();
-    document.getElementById("fx-bright").value = String(l.brightness);
+    const fb = document.getElementById("fx-bright");
+    const fs = document.getElementById("fx-speed");
+    fb.value = String(l.brightness); updateRangeFill(fb);
     document.getElementById("fx-bright-val").textContent = `${l.brightness} / 63`;
-    document.getElementById("fx-speed").value = String(l.speed);
+    fs.value = String(l.speed); updateRangeFill(fs);
     document.getElementById("fx-speed-val").textContent = `${l.speed} / 7`;
     document.getElementById("fx-color-hex").textContent = rgbToHex(activeColorForMode(l));
     document.getElementById("fx-param-summary").textContent = `${l.mode === 0x33 ? "Per-Key" : MODES[l.mode] || "Mode"} · ${l.brightness}`;
@@ -509,6 +528,12 @@
     document.getElementById("kpi-bright").textContent = snap.status ? `${snap.status.brightness} / 63` : "–";
     document.getElementById("kpi-fw").textContent = fwVer;
     document.getElementById("kpi-guard").textContent = `${snap.writes_this_hour} / ${snap.max_writes_per_hour}`;
+    const gFill = document.getElementById("kpi-guard-fill");
+    if (gFill) {
+      const pct = Math.min(100, (snap.writes_this_hour / Math.max(1, snap.max_writes_per_hour)) * 100);
+      gFill.style.width = `${pct}%`;
+      gFill.style.background = pct >= 85 ? "var(--bad)" : pct >= 55 ? "var(--warn)" : "var(--accent)";
+    }
     document.getElementById("kpi-guard-meta").textContent = snap.cooldown_ms > 0
       ? `Cooldown ${(snap.cooldown_ms / 1000).toFixed(1)}s`
       : "Writes/hr · ≥ 2.0 s gap";
@@ -532,9 +557,11 @@
   }
 
   function updateWinKbUi() {
-    document.getElementById("win-delay").value = String(winKb.repeat_delay);
+    const wd = document.getElementById("win-delay");
+    const ws = document.getElementById("win-speed");
+    wd.value = String(winKb.repeat_delay); updateRangeFill(wd);
     document.getElementById("win-delay-val").textContent = DELAY_LABELS[winKb.repeat_delay] || String(winKb.repeat_delay);
-    document.getElementById("win-speed").value = String(winKb.repeat_speed);
+    ws.value = String(winKb.repeat_speed); updateRangeFill(ws);
     document.getElementById("win-speed-val").textContent = `${winKb.repeat_speed} / 31`;
   }
 
@@ -785,10 +812,12 @@
     // System & HID
     document.getElementById("win-delay").addEventListener("input", (e) => {
       winKb.repeat_delay = Number(e.target.value);
+      updateRangeFill(e.target);
       document.getElementById("win-delay-val").textContent = DELAY_LABELS[winKb.repeat_delay];
     });
     document.getElementById("win-speed").addEventListener("input", (e) => {
       winKb.repeat_speed = Number(e.target.value);
+      updateRangeFill(e.target);
       document.getElementById("win-speed-val").textContent = `${winKb.repeat_speed} / 31`;
     });
     document.getElementById("btn-win-kb-apply").addEventListener("click", () => post({ type: "apply_win_kb", win_kb: winKb }));

@@ -42,7 +42,7 @@ static UI_WEBHID_BRIDGE: &str = include_str!("../ui/webhid-bridge.js");
 static UI_UNIVERSAL_JS: &str = include_str!("../ui/universal.js");
 static UI_OM_KB_PROTOCOL: &[u8] = include_bytes!("../ui/protocol/om-keyboard-protocol.js");
 static UI_FONT_DM_SANS: &[u8] = include_bytes!("../ui/fonts/DMSans-Variable.ttf");
-static UI_LOGO_SVG: &[u8] = include_bytes!("../ui/logo.svg");
+static UI_LOGO_PNG: &[u8] = include_bytes!("../ui/logo.png");
 static APP_ICON_RGBA: &[u8] = include_bytes!("../assets/icon-64.rgba");
 
 enum UserEvent {
@@ -126,7 +126,7 @@ fn serve_asset(path: &str) -> Response<Cow<'static, [u8]>> {
         "/universal.js" => (StatusCode::OK, "application/javascript; charset=utf-8", Cow::Borrowed(UI_UNIVERSAL_JS.as_bytes())),
         "/protocol/om-keyboard-protocol.js" => (StatusCode::OK, "application/javascript; charset=utf-8", Cow::Borrowed(UI_OM_KB_PROTOCOL)),
         "/fonts/DMSans-Variable.ttf" => (StatusCode::OK, "font/ttf", Cow::Borrowed(UI_FONT_DM_SANS)),
-        "/logo.svg" => (StatusCode::OK, "image/svg+xml", Cow::Borrowed(UI_LOGO_SVG)),
+        "/logo.png" => (StatusCode::OK, "image/png", Cow::Borrowed(UI_LOGO_PNG)),
         _ => (StatusCode::NOT_FOUND, "text/plain", Cow::Borrowed(b"Not found")),
     };
     Response::builder()
